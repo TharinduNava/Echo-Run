@@ -77,7 +77,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@fontsource/orbitron": "^5.3.0",
+    "@fontsource/orbitron": "^5.3.1",
     "@fontsource/share-tech-mono": "^5.3.0",
     "phaser": "^4.2.1"
   }
