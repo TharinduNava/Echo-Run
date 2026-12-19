@@ -79,6 +79,6 @@
   "dependencies": {
     "@fontsource/orbitron": "^5.3.1",
     "@fontsource/share-tech-mono": "^5.3.1",
-    "phaser": "^4.2.1"
+    "phaser": "^4.3.0"
   }
 }
