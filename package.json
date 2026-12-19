@@ -71,7 +71,7 @@
   "devDependencies": {
     "electron": "^45.6.2",
     "electron-builder": "^26.18.0",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "playwright-core": "^1.65.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
