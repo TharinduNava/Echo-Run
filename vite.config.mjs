@@ -9,6 +9,6 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
   build: {
-    chunkSizeWarningLimit: 1600, // Phaser alone is ~1.2 MB
+    chunkSizeWarningLimit: 1800, // Phaser 4 alone is ~1.5 MB
   },
 });
