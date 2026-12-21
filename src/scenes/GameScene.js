@@ -360,15 +360,19 @@ export class GameScene extends Phaser.Scene {
   // =============================================================== FLOATING TEXT
   _showFloatingText(x, y, text, color = '#ffffff', fontSize = '12px') {
     const pad = CONFIG.ARENA_PADDING;
+    const minY = pad + 80, maxY = CONFIG.CANVAS_HEIGHT - pad - 80;
     const cx  = Phaser.Math.Clamp(x, pad + 90, CONFIG.CANVAS_WIDTH  - pad - 90);
-    let   cy  = Phaser.Math.Clamp(y, pad + 80, CONFIG.CANVAS_HEIGHT - pad - 80);
+    let   cy  = Phaser.Math.Clamp(y, minY, maxY);
 
-    // Stack instead of overlapping texts that are still near their start position
+    // Stack instead of overlapping texts that are still near their start position.
+    // Stack upward, but switch to stacking downward rather than climbing into the HUD.
     this._floaters = (this._floaters || []).filter(f => f.active && f.alpha > 0.4);
-    for (let guard = 0; guard < 6; guard++) {
+    let step = -22;
+    for (let guard = 0; guard < 8; guard++) {
       const hit = this._floaters.find(f => Math.abs(f.x - cx) < 140 && Math.abs(f.y - cy) < 20);
       if (!hit) break;
-      cy = hit.y - 22;
+      if (hit.y + step < minY) step = 22;
+      cy = Phaser.Math.Clamp(hit.y + step, minY, maxY);
     }
 
     const t = this.add.text(cx, cy, text, {

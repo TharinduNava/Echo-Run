@@ -470,6 +470,20 @@ await test('fairness: new echoes are harmless while materializing; resume grace'
   assert(!r.diedDuringGrace && !r.diedDuringResume && r.finallyDead, JSON.stringify(r));
 });
 
+await test('floating texts stack without overlapping or entering the HUD', async ({ page }) => {
+  const r = await ev(page, () => {
+    const gs = T.start('normal');
+    T.safe(500);
+    for (let i = 0; i < 6; i++) gs._showFloatingText(450, 60, `TEXT ${i}`);
+    const ys = gs._floaters.map(f => f.y).sort((a, b) => a - b);
+    const minGap = Math.min(...ys.slice(1).map((y, i) => y - ys[i]));
+    return { minY: ys[0], minGap, n: ys.length };
+  });
+  assert(r.n === 6, 'expected 6 floaters, got ' + r.n);
+  assert(r.minY >= 130, 'floater entered the HUD area at y=' + r.minY);
+  assert(r.minGap >= 20, 'floaters overlap (gap ' + r.minGap + ')');
+});
+
 // ─────────────────────────────────────────────────────────────── SETTINGS / AUDIO
 await test('audio: single AudioContext across many restarts; M toggles mute', async ({ page }) => {
   const r = await ev(page, () => {
